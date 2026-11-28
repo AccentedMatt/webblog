@@ -1,72 +1,96 @@
 ---
 layout: project
 title: Private Infrastructure Platform
-subtitle: Designing and operating self-hosted household services
+subtitle: Designing and operating self-hosted digital services
 permalink: /projects/private-infrastructure/
-description: An independent infrastructure engineering project exploring private service delivery, networking, security and service-oriented monitoring.
+description: An independent infrastructure engineering project focused on digital sovereignty, secure service delivery, network architecture and operational resilience.
 ---
 
 [← Back to projects]({{ '/projects/' | relative_url }})
 
-**2026 – Present · Independent project · Ongoing**
+**October 2025 – Present · Independent engineering project · Ongoing**
 
-I maintain a private infrastructure platform that provides digital services for my household. What began as a homelab has developed into a more user-focused environment where other people can access applications without needing to understand the infrastructure behind them.
+I operate a private infrastructure platform to retain control over my data, reduce dependence on subscription services and make useful applications available whenever I need them. The project began in October 2025, building on earlier Raspberry Pi experimentation. Following two rebuilds, I moved towards documented infrastructure, segmented networking and centralised service discovery.
 
-The aim is not to run as many services as possible. I want to provide useful, privacy-conscious services that are straightforward to access and do not require constant maintenance on my part.
+The platform now serves multiple household devices, with restricted remote access for a small number of authorised users. My design priorities are security and privacy by design, reliability and minimal ongoing maintenance.
 
-## Architecture
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:1.5rem 0;">
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">6</strong><br>Compute nodes</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">~30</strong><br>VMs / LXCs</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">~100+</strong><br>Docker containers</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">~15</strong><br>User-facing apps</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">10GbE</strong><br>Network backbone</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;"><strong style="font-size:1.5em;">2h+</strong><br>UPS runtime target</div>
+</div>
 
-The platform uses Linux, Proxmox and Docker to host services, with MikroTik networking, internal DNS and reverse proxying providing a consistent way to access them. A central homepage acts as the entry point for household users, while service health is presented separately through a status page.
+*Approximate scale as of November 2026; battery runtime is a design objective, not a measured guarantee.*
 
-<figure class="project-architecture" aria-label="Simplified logical architecture" style="margin: 1.5rem 0;">
-  <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Household devices<br><small>Browser and compatible client applications</small></div>
-  <div aria-hidden="true" style="text-align: center; padding: 5px;">&#8595;</div>
-  <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Internal DNS &amp; HTTPS service access<br><small>Consistent names and reverse proxy routing</small></div>
-  <div aria-hidden="true" style="text-align: center; padding: 5px;">&#8595;</div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
-    <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Service homepage</div>
-    <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Household applications</div>
-    <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Service status</div>
+## Infrastructure and networking
+
+Bare-metal Proxmox VE hosts virtual machines and Linux containers, while low-power ARM systems run Ubuntu and Docker. I select VMs where independent kernels and stronger isolation are required, and LXCs for suitable lighter workloads.
+
+MikroTik and UniFi equipment provide the network foundation. A 10GbE VLAN trunk supports a router-on-a-stick architecture, chosen to accommodate aggregate inter-VLAN traffic from predominantly 1GbE and 2.5GbE connections. Firewall policies permit only necessary communication between security zones. Network diagrams, IP address management, firewall policies and asset records support ongoing administration.
+
+<figure style="margin:1.4rem 0;">
+  <div style="border:1px solid #888;border-radius:6px;padding:10px;text-align:center;">Routing, firewall and authorised VPN access</div>
+  <div aria-hidden="true" style="text-align:center;padding:4px;">&#8595; 10GbE VLAN trunk</div>
+  <div style="border:1px solid #888;border-radius:6px;padding:10px;text-align:center;">Managed switching and segmented networks</div>
+  <div aria-hidden="true" style="text-align:center;padding:4px;">&#8595;</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+    <div style="border:1px solid #888;border-radius:6px;padding:10px;text-align:center;">Client devices</div>
+    <div style="border:1px solid #888;border-radius:6px;padding:10px;text-align:center;">Virtualised workloads</div>
+    <div style="border:1px solid #888;border-radius:6px;padding:10px;text-align:center;">Restricted networks</div>
   </div>
-  <div aria-hidden="true" style="text-align: center; padding: 5px;">&#8595;</div>
-  <div style="border: 1px solid #888; border-radius: 6px; padding: 12px; text-align: center;">Virtualised and containerised infrastructure<br><small>Linux · Proxmox · Docker</small></div>
-  <figcaption style="margin-top: 10px;">Simplified logical view. Physical topology, addressing and management access are intentionally omitted.</figcaption>
+  <figcaption style="margin-top:8px;font-size:.9em;">Conceptual network architecture; physical topology and addresses are omitted.</figcaption>
 </figure>
 
-## Engineering decisions
+<figure style="margin:1.4rem 0;">
+  <a href="{{ '/assets/images/projects/private-infrastructure/virtualisation-metrics.png' | relative_url }}"><img src="{{ '/assets/images/projects/private-infrastructure/virtualisation-metrics.png' | relative_url }}" alt="Proxmox server load and memory utilisation graphs" width="1645" height="244" loading="lazy" style="display:block;max-width:100%;height:auto;"></a>
+  <figcaption style="margin-top:8px;font-size:.9em;">Resource utilisation on one Proxmox host. Cropped to remove identifying and administrative details.</figcaption>
+</figure>
 
-### Service delivery
+## Security and service access
 
-Household users access a central service directory rather than needing to remember individual addresses. Applications provide media streaming, document management, password synchronisation, calendars and shared task management. Media requests are integrated into the media interface so the user does not need to interact with the separate request-management backend.
+Internal DNS uses split-horizon resolution, filtering, encrypted upstream DNS over HTTPS and redundant Technitium servers. In June 2026, I migrated from Pi-hole to Technitium to gain greater control over DNS configuration.
 
-### Networking and security
+Distributed host-level Nginx reverse proxies provide consistent HTTPS access to applications. Certbot uses DNS-01 validation to obtain publicly trusted certificates without exposing application endpoints for certificate issuance. Scheduled renewal checks automate certificate maintenance. Remote access is provided through VPNs, with network and application-level restrictions.
 
-Internal DNS and HTTPS provide consistent service access without relying on IP addresses. Publicly trusted certificates are obtained using DNS-based validation, which avoids requiring public access to internal web services for certificate issuance. Reverse proxying separates the service address presented to users from the underlying application endpoint.
+<figure style="margin:1.4rem 0;">
+  <a href="{{ '/assets/images/projects/private-infrastructure/dns-metrics.png' | relative_url }}"><img src="{{ '/assets/images/projects/private-infrastructure/dns-metrics.png' | relative_url }}" alt="Technitium DNS dashboard showing aggregate query volumes and blocked requests" width="1548" height="919" loading="lazy" style="display:block;max-width:100%;height:auto;"></a>
+  <figcaption style="margin-top:8px;font-size:.9em;">DNS dashboard snapshot: approximately 6.5 million queries and 1.55 million blocked queries (23.66%) recorded in the displayed period. Earlier Pi-hole statistics are not included; blocked queries do not necessarily represent malicious activity.</figcaption>
+</figure>
 
-### Monitoring from the user's perspective
+## Service deployment and user experience
 
-I use Uptime Kuma to monitor services and present their availability in terms of household-facing capabilities rather than exposing every backend component. Media playback and new media requests are separate capabilities: the request pipeline can be impaired while existing content remains accessible. Internet connectivity is also represented through multiple checks rather than relying on a single endpoint.
+I evaluate new applications locally, adapt their images or Compose configurations, and integrate them into the platform. Docker Compose files and setup scripts are version-controlled in GitLab. I avoid unnecessary root execution, write permissions and Docker socket exposure, and keep secrets out of Compose YAML. Software releases are tracked through FreshRSS; suitable workloads update automatically, while more critical services use version pinning and manual updates.
 
-| Capability | What the monitoring aims to distinguish |
-| --- | --- |
-| Media playback | Access to existing media versus problems with new requests |
-| Media requests | Availability of the request backend and its supporting components |
-| Internet connectivity | Connectivity issues across multiple checks |
-| DNS resolution | Availability of internal name resolution |
-| Password and calendar synchronisation | Availability of the respective synchronisation services |
+<figure style="margin:1.4rem 0;">
+  <div style="border:1px solid #888;border-radius:6px;padding:12px;text-align:center;line-height:2;">Identify a need &rarr; Evaluate and configure &rarr; Deploy<br> &darr; <br>DNS and reverse proxy &rarr; TLS &rarr; Monitor &rarr; Publish</div>
+  <figcaption style="margin-top:8px;font-size:.9em;">Generalised service integration workflow.</figcaption>
+</figure>
 
-The status page is a useful way to communicate service availability. Component checks do not, by themselves, prove that every user action succeeds; more comprehensive functional checks are an area for further development.
+A central homepage provides a single entry point for services including password management, document storage, calendar synchronisation and media. Integrated media requests allow users to request content without navigating the separate backend.
 
-## What I have learned
+<figure style="margin:1.4rem 0;">
+  <a href="{{ '/assets/images/projects/private-infrastructure/service-portal.png' | relative_url }}"><img src="{{ '/assets/images/projects/private-infrastructure/service-portal.png' | relative_url }}" alt="Household service portal with application shortcuts and availability summary" width="1883" height="540" loading="lazy" style="display:block;max-width:100%;height:auto;"></a>
+  <figcaption style="margin-top:8px;font-size:.9em;">Centralised service discovery, presenting applications rather than their underlying infrastructure.</figcaption>
+</figure>
 
-Operating services for other people changes the way I approach infrastructure. Clear service boundaries, meaningful monitoring and a consistent user experience matter as much as getting individual applications running. A more complex architecture is not necessarily a better one if it introduces additional maintenance or failure modes.
+## Observability and resilience
 
-This project also complements my university and commercial experience by giving me an environment in which to apply networking, security and operational concepts independently.
+Uptime Kuma monitors availability through HTTP, ICMP and DNS checks, with ntfy delivering outage notifications. The status page abstracts underlying dependencies into user-facing capabilities: existing media playback can remain available even when the request backend fails. Internet connectivity is also represented by multiple checks. These indicators communicate component availability, rather than guarantee every end-to-end user action succeeds.
 
-## Further development
+<figure style="margin:1.4rem auto;max-width:720px;">
+  <a href="{{ '/assets/images/projects/private-infrastructure/service-status.png' | relative_url }}"><img src="{{ '/assets/images/projects/private-infrastructure/service-status.png' | relative_url }}" alt="Status page separating internet connectivity, household services, request systems and core infrastructure" width="1081" height="1090" loading="lazy" style="display:block;max-width:100%;height:auto;"></a>
+  <figcaption style="margin-top:8px;font-size:.9em;">Service-oriented status reporting at one point in time; not a long-term availability benchmark.</figcaption>
+</figure>
 
-My priorities are to improve reproducibility through configuration management, document and test backup restoration, and extend functional monitoring where it adds practical value. I am also exploring network redundancy, but these are development objectives rather than claims about current availability.
+APC UPS protection addresses interruptions to the external electricity supply. PowerChute supports shutting down redundant systems to conserve battery capacity and prioritise essential workloads. The design targets at least two hours of battery operation, with three to four hours estimated under favourable conditions. This trades some redundancy for longer service continuity during extended outages.
 
-## Privacy and scope
+## Outcomes and further development
 
-This is a residential project, not a commercial hosting platform. Infrastructure identifiers, network addressing, management endpoints and household information have been omitted from this case study. The architecture is presented at a conceptual level and no production-scale availability claims are made.
+The most significant change has been moving from individually bookmarked applications to an integrated platform with consistent service access and availability visibility. I have been able to leave the infrastructure unattended for periods of one to two months and return to a functioning environment, allowing me to balance the project with university, work and other interests.
+
+Further development will focus on centralised hardware monitoring, documented and tested backup restoration, and more comprehensive functional checks. I am also exploring network redundancy. These are development areas rather than claims of existing high availability or disaster recovery capability.
+
+*This is a residential engineering project, not a commercial hosting platform. Identifying infrastructure details and administrative information are intentionally omitted. Screenshots have been cropped for privacy; the figures are historical snapshots, not live metrics.*
