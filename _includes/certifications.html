@@ -14,7 +14,7 @@
             {% assign badge_image = cert.image | relative_url %}
           {% endif %}
           <a class="badge-item" href="{{ badge_link | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ cert.name | escape }} – {% if cert.verification_url and cert.verification_url != '' %}verify credential{% else %}credential details{% endif %}">
-            <img src="{{ badge_image | escape }}" alt="" width="120" height="120" referrerpolicy="no-referrer" loading="lazy">
+            <img src="{{ badge_image | escape }}" alt="" width="120" height="120" referrerpolicy="no-referrer" loading="lazy" raw>
             <span>{{ cert.name | escape }}</span>
           </a>
         {% endfor %}

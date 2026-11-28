@@ -7,14 +7,16 @@
   image: 'https://images.credly.com/size/220x220/images/fc0df734-6716-45ba-8563-9fd0eba18373/blob'
   info_url: 'https://www.credly.com/org/tryhackme/badge/security-analyst-level-1-sal1'
   verification_url: 'https://www.credly.com/badges/1337c5e2-9c44-4e60-8932-2cfcd887e7aa/public_url'
-- name: 'CompTIA Secure Infrastructure Specialist'
-  image: 'https://images.credly.com/size/220x220/images/8090280a-311f-425f-a1cd-a32770b5a444/CompTIA_CSIS.png'
-  info_url: 'https://www.credly.com/org/comptia/badge/comptia-secure-infrastructure-specialist-csis-stackable-certification'
-  verification_url: 'https://www.credly.com/badges/56e64e38-151f-4f39-bd29-c68afdb9f148/public_url'
+
 - name: 'CompTIA Security+'
   image: 'https://images.credly.com/size/220x220/images/80d8a06a-c384-42bf-ad36-db81bce5adce/blob'
   info_url: 'https://www.credly.com/org/comptia/badge/comptia-security-ce-certification'
   verification_url: 'https://www.credly.com/badges/a46bfde9-28cb-4e3c-aa66-81b12c5bd33e/public_url'
+
+- name: 'CompTIA Secure Infrastructure Specialist'
+  image: 'https://images.credly.com/size/220x220/images/8090280a-311f-425f-a1cd-a32770b5a444/CompTIA_CSIS.png'
+  info_url: 'https://www.credly.com/org/comptia/badge/comptia-secure-infrastructure-specialist-csis-stackable-certification'
+  verification_url: 'https://www.credly.com/badges/56e64e38-151f-4f39-bd29-c68afdb9f148/public_url'
 
 - name: 'ISC2 Certified in Cybersecurity (CC)'
   image: 'https://images.credly.com/size/220x220/images/2859c37a-015b-40a6-b570-4bdd7e849b05/image.png'
