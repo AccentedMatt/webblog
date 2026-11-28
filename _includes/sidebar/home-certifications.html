@@ -1,0 +1,23 @@
+{% assign featured_certifications = site.data.home_certifications | slice: 0, 3 %}
+{% if featured_certifications.size > 0 %}
+<aside class="home-credentials" aria-labelledby="home-credentials-heading">
+  <h2 id="home-credentials-heading">Certifications</h2>
+  <ul class="home-credentials-list">
+    {% for cert in featured_certifications %}
+      {% assign badge_link = cert.verification_url | default: cert.info_url %}
+      {% if cert.image contains 'https://' %}
+        {% assign badge_image = cert.image %}
+      {% else %}
+        {% assign badge_image = cert.image | relative_url %}
+      {% endif %}
+      <li>
+        <a class="home-credential" href="{{ badge_link | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ cert.name | escape }} – {% if cert.verification_url and cert.verification_url != '' %}verify credential{% else %}credential details{% endif %}">
+          <img src="{{ badge_image | escape }}" alt="" width="96" height="96" referrerpolicy="no-referrer">
+          <span>{{ cert.name | escape }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <a class="home-credentials-more" href="{{ '/about.html' | relative_url }}#professional-certifications">All certifications &rarr;</a>
+</aside>
+{% endif %}

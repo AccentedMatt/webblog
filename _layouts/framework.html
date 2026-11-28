@@ -2,7 +2,10 @@
 layout: default
 ---
 
-<div class="framework">
+<div class="framework{% if page.layout == 'home' %} home-framework{% endif %}">
+  {% if page.layout == 'home' %}
+    {% include sidebar/home-certifications.html %}
+  {% endif %}
   <section class="main">
 
      {{ content }}

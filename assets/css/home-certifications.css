@@ -1,0 +1,76 @@
+/* Home page only. The original Yat framework, banner and right sidebar remain intact. */
+.home-framework > .home-credentials {
+  flex: 0 0 144px;
+  min-width: 0;
+  margin-right: 28px;
+  padding-top: 2px;
+  align-self: flex-start;
+  text-align: left;
+  color: inherit;
+}
+.home-credentials h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+.home-credentials .home-credentials-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.home-credentials .home-credential {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: inherit;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.home-credentials .home-credential img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-credentials .home-credential:hover span { text-decoration: underline; }
+.home-credentials a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-credentials .home-credentials-more {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Use the desktop left gutter, preserving the original article column width. */
+@media screen and (min-width: 1360px) {
+  .framework.home-framework { margin-left: -172px; }
+}
+/* On narrower screens, avoid squeezing the post feed into three columns. */
+@media screen and (max-width: 1150px) {
+  .framework.home-framework { flex-wrap: wrap; }
+  .home-framework > .home-credentials {
+    flex: 0 0 100%;
+    margin: 0 0 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(128,128,128,.3);
+  }
+  .home-credentials .home-credentials-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+  .home-credentials .home-credential img { width: 72px; height: 72px; }
+  .home-credentials .home-credentials-more { margin-top: 12px; }
+}
+
+.home-framework > .main { min-width: 0; }
