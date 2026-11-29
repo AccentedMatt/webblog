@@ -3,36 +3,46 @@ layout: default
 ---
 
 <div class="framework{% if page.layout == 'home' %} home-framework{% endif %}">
+
   {% if page.layout == 'home' %}
-    {% include sidebar/home-certifications.html %}
+  {% include sidebar/home-certifications.html %}
   {% endif %}
+
   <section class="main">
 
-     {{ content }}
+    {% if page.layout == 'home' %}
+    <h2 class="home-articles-heading">Articles</h2>
+    {% endif %}
+
+    {{ content }}
 
   </section>
+
   <section class="sidebar" style="margin-left: 15px;">
+
     <!-- Get sidebar items -->
     {%- if page.sidebar -%}
-      {%- assign sidebar = page.sidebar -%}
+    {%- assign sidebar = page.sidebar -%}
     {%- elsif site.defaults[page.layout].sidebar -%}
-      {%- assign sidebar = site.defaults[page.layout].sidebar -%}
+    {%- assign sidebar = site.defaults[page.layout].sidebar -%}
     {%- elsif layout.sidebar -%}
-      {%- assign sidebar = layout.sidebar -%}
+    {%- assign sidebar = layout.sidebar -%}
     {%- endif -%}
 
     {%- for item in sidebar -%}
 
-      {%- assign file = item -%}
-      {%- assign array = file | split: '.' -%}
-      {%- if array.size == 1 -%}
-        {%- assign file = file | append: '.html' -%}
-      {%- endif -%}
+    {%- assign file = item -%}
+    {%- assign array = file | split: '.' -%}
 
-      {%- assign file = 'sidebar/' | append: file -%}
+    {%- if array.size == 1 -%}
+    {%- assign file = file | append: '.html' -%}
+    {%- endif -%}
 
-      {%- include {{ file }} %}
+    {%- assign file = 'sidebar/' | append: file -%}
+
+    {%- include {{ file }} %}
 
     {%- endfor -%}
+
   </section>
 </div>
