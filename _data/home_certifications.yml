@@ -28,6 +28,11 @@
   info_url: 'https://www.credly.com/org/comptia/badge/comptia-network-ce-certification.1'
   verification_url: 'https://www.credly.com/badges/caa81bad-cf0d-43e7-b9cd-7b8f425148f1/public_url'
 
+- name: 'BCS Professional Member (MBCS)'
+  image: 'https://bcs.digitalmembership.co.uk/resources/img/pin-professional.jpg'
+  info_url: 'https://www.bcs.org/membership-and-registrations/become-a-member/professional-membership/'
+  verification_url: 'https://www.bcs.org/find-a-bcs-member/'
+
 - name: 'CIISec Accredited Affiliate Member (AfCIIS)'
   image: 'https://images.credly.com/size/220x220/images/2f5d0d4a-4e15-48e5-a3e6-9f525dd12602/image.png'
   info_url: 'https://www.credly.com/org/chartered-institute-of-information-security/badge/chartered-institute-of-information-security-ciisec-accredited-affiliate-member'
