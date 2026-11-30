@@ -3,6 +3,7 @@
 # Replace verification_url with the public URL of your earned Credly badge.
 # Until then the links open official credential descriptions, not personal verification.
 # To self-host artwork, change image to /assets/images/certifications/<filename>.png.
+
 - name: 'Associate Cyber Security Professional (ACSP)'
   image: 'https://ukcscproductionv2.blob.core.windows.net/media/badges/Associate/26-27/ACSP.png'
   info_url: 'https://www.ukcybersecuritycouncil.org.uk/professional-registration/titles/associate'
