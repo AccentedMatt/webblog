@@ -16,12 +16,7 @@
 .certifications .badge-item span { font-size: .85rem; }
 .certifications .badge-item:hover span { text-decoration: underline; }
 .certifications .badge-item:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-.certifications .badge-pause:not([hidden]) {
-  display: block; margin: 8px auto 0; padding: 6px 14px;
-  color: inherit; background: transparent; border: 1px solid rgba(128,128,128,.5);
-  border-radius: 6px; cursor: pointer;
-}
-.certifications .badge-pause[hidden] { display: none; }
+
 .certifications.is-animated .badge-carousel { overflow: hidden; mask-image: linear-gradient(to right,transparent,black 5%,black 95%,transparent); }
 .certifications.is-animated .badge-track { animation: credential-scroll var(--badge-duration,35s) linear infinite; }
 .certifications.is-animated .badge-carousel:hover .badge-track,
