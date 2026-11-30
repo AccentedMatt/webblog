@@ -28,6 +28,11 @@
   info_url: 'https://www.credly.com/org/comptia/badge/comptia-network-ce-certification.1'
   verification_url: 'https://www.credly.com/badges/caa81bad-cf0d-43e7-b9cd-7b8f425148f1/public_url'
 
+- name: 'Associate Cyber Security Professional (ACSP)'
+  image: 'https://ukcscproductionv2.blob.core.windows.net/media/badges/Associate/26-27/ACSP.png'
+  info_url: 'https://www.ukcybersecuritycouncil.org.uk/professional-registration/titles/associate'
+  verification_url: 'https://www.ukcybersecuritycouncil.org.uk/public-register/cmx39sfj200e2o9fwf2ll1fmy'
+
 - name: 'BCS Professional Member (MBCS)'
   image: 'https://bcs.digitalmembership.co.uk/resources/img/pin-professional.jpg'
   info_url: 'https://www.bcs.org/membership-and-registrations/become-a-member/professional-membership/'
