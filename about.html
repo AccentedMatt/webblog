@@ -7,21 +7,56 @@ title: About
 
 <p>
   Hi, I'm Matthew. I'm a Computer Science Student at Queen's University Belfast. I enjoy all things Cyber. I've been in the
-  cyber world for a few years now and still have many more to go. I'm usually stuck away in my room tinkering with radios and
-  when I'm not, I'm usually out doing airsoft.
+  cyber world for a few years now and still have many more to go. I'm usually stuck away in my room tinkering with weird technologies
+  and when I'm not, I'm usually out travelling the world.
   <br /><br />
   hopefully your data recovery plan doesn't look like what's below. (or maybe it is, who am I to judge?)
 </p>
 
 <img src="/assets/images/about/joke.jpg">
 
-<p>Home labbing is a curse to your wallet and your mental state.</p>
-
 {% include certifications.html %}
 
-<h2>Socials</h2>
-<p><a href="https://www.linkedin.com/in/matthew-neilly/">Linkedin</a></p>
-<p>Email : <a href="mailto:matthew@neilly.tech"> Contact me </a></p>
-<br />
-<img src="https://tryhackme-badges.s3.amazonaws.com/0x1NS1D3R.png" alt="My TryHackMe Profile Badge" />
+<link rel="stylesheet"
+      href="{{ '/assets/css/about-socials.css' | relative_url }}">
+
+<h2 id="socials">Socials &amp; Contact</h2>
+
+<div class="about-socials">
+
+  <a class="social-card"
+     href="https://www.linkedin.com/in/matthew-neilly/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <i class="fa fa-linkedin social-icon" aria-hidden="true"></i>
+    <div class="social-details">
+      <strong>LinkedIn</strong>
+      <span>Professional profile</span>
+    </div>
+    <i class="fa fa-external-link social-arrow" aria-hidden="true"></i>
+  </a>
+
+  <a class="social-card"
+     href="mailto:{{ site.email }}">
+    <i class="fa fa-envelope-o social-icon" aria-hidden="true"></i>
+    <div class="social-details">
+      <strong>Email</strong>
+      <span>{{ site.email }}</span>
+    </div>
+    <i class="fa fa-external-link social-arrow" aria-hidden="true"></i>
+  </a>
+
+  <a class="social-card"
+     href="https://tryhackme.com/p/0x1NS1D3R"
+     target="_blank"
+     rel="noopener noreferrer">
+    <i class="fa fa-shield social-icon" aria-hidden="true"></i>
+    <div class="social-details">
+      <strong>TryHackMe</strong>
+      <span>Cybersecurity training profile</span>
+    </div>
+    <i class="fa fa-external-link social-arrow" aria-hidden="true"></i>
+  </a>
+
+</div>
 
