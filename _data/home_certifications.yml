@@ -3,6 +3,16 @@
 # Replace verification_url with the public URL of your earned Credly badge.
 # Until then the links open official credential descriptions, not personal verification.
 # To self-host artwork, change image to /assets/images/certifications/<filename>.png.
+- name: 'Associate Cyber Security Professional (ACSP)'
+  image: 'https://ukcscproductionv2.blob.core.windows.net/media/badges/Associate/26-27/ACSP.png'
+  info_url: 'https://www.ukcybersecuritycouncil.org.uk/professional-registration/titles/associate'
+  verification_url: 'https://www.ukcybersecuritycouncil.org.uk/public-register/cmx39sfj200e2o9fwf2ll1fmy'
+
+- name: 'CompTIA Secure Infrastructure Specialist'
+  image: 'https://images.credly.com/size/220x220/images/8090280a-311f-425f-a1cd-a32770b5a444/CompTIA_CSIS.png'
+  info_url: 'https://www.credly.com/org/comptia/badge/comptia-secure-infrastructure-specialist-csis-stackable-certification'
+  verification_url: 'https://www.credly.com/badges/56e64e38-151f-4f39-bd29-c68afdb9f148/public_url'
+
 - name: 'THM Security Analyst Level 1' 
   image: 'https://images.credly.com/size/220x220/images/fc0df734-6716-45ba-8563-9fd0eba18373/blob'
   info_url: 'https://www.credly.com/org/tryhackme/badge/security-analyst-level-1-sal1'
@@ -13,32 +23,22 @@
   info_url: 'https://www.credly.com/org/comptia/badge/comptia-security-ce-certification'
   verification_url: 'https://www.credly.com/badges/a46bfde9-28cb-4e3c-aa66-81b12c5bd33e/public_url'
 
-- name: 'CompTIA Secure Infrastructure Specialist'
-  image: 'https://images.credly.com/size/220x220/images/8090280a-311f-425f-a1cd-a32770b5a444/CompTIA_CSIS.png'
-  info_url: 'https://www.credly.com/org/comptia/badge/comptia-secure-infrastructure-specialist-csis-stackable-certification'
-  verification_url: 'https://www.credly.com/badges/56e64e38-151f-4f39-bd29-c68afdb9f148/public_url'
-
-- name: 'ISC2 Certified in Cybersecurity (CC)'
-  image: 'https://images.credly.com/size/220x220/images/2859c37a-015b-40a6-b570-4bdd7e849b05/image.png'
-  info_url: 'https://www.credly.com/org/isc2/badge/certified-in-cybersecurity-cc'
-  verification_url: 'https://www.credly.com/badges/0e920f9d-ae4d-4ab9-a6f1-518838a39251/public_url'
+- name: 'BCS Professional Member (MBCS)'
+  image: 'https://bcs.digitalmembership.co.uk/resources/img/pin-professional.jpg'
+  info_url: 'https://www.bcs.org/membership-and-registrations/become-a-member/professional-membership/'
+  verification_url: 'https://www.bcs.org/find-a-bcs-member/'
 
 - name: 'CompTIA Network+'
   image: 'https://images.credly.com/size/220x220/images/c70ba73e-3c8a-46fa-9d60-4a9af94ad662/blob'
   info_url: 'https://www.credly.com/org/comptia/badge/comptia-network-ce-certification.1'
   verification_url: 'https://www.credly.com/badges/caa81bad-cf0d-43e7-b9cd-7b8f425148f1/public_url'
 
-- name: 'Associate Cyber Security Professional (ACSP)'
-  image: 'https://ukcscproductionv2.blob.core.windows.net/media/badges/Associate/26-27/ACSP.png'
-  info_url: 'https://www.ukcybersecuritycouncil.org.uk/professional-registration/titles/associate'
-  verification_url: 'https://www.ukcybersecuritycouncil.org.uk/public-register/cmx39sfj200e2o9fwf2ll1fmy'
-
-- name: 'BCS Professional Member (MBCS)'
-  image: 'https://bcs.digitalmembership.co.uk/resources/img/pin-professional.jpg'
-  info_url: 'https://www.bcs.org/membership-and-registrations/become-a-member/professional-membership/'
-  verification_url: 'https://www.bcs.org/find-a-bcs-member/'
-
 - name: 'CIISec Accredited Affiliate Member (AfCIIS)'
   image: 'https://images.credly.com/size/220x220/images/2f5d0d4a-4e15-48e5-a3e6-9f525dd12602/image.png'
   info_url: 'https://www.credly.com/org/chartered-institute-of-information-security/badge/chartered-institute-of-information-security-ciisec-accredited-affiliate-member'
   verification_url: ''
+
+- name: 'ISC2 Certified in Cybersecurity (CC)'
+  image: 'https://images.credly.com/size/220x220/images/2859c37a-015b-40a6-b570-4bdd7e849b05/image.png'
+  info_url: 'https://www.credly.com/org/isc2/badge/certified-in-cybersecurity-cc'
+  verification_url: 'https://www.credly.com/badges/0e920f9d-ae4d-4ab9-a6f1-518838a39251/public_url'
